@@ -22,6 +22,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/Context/AuthContext.jsx", "src/app/(pages)/Register/page.jsx", "src/app/(pages)/Login/page.jsx", "src/app/page.jsx", "src/Component/Navbar.jsx", "src/Component/Sidebar.jsx", "src/app/(pages)/Addpin/page.jsx", "src/app/(pages)/Profile/[userid]/page.jsx", "src/Component/Saveddatagroup.jsx"],
   "exclude": ["node_modules"]
 }

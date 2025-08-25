@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
+import QueryProvider from '../utils/QueryProvider';
+import { AuthContextProvider } from "@/Context/AuthContext";
+import { ToastContainer } from "react-toastify";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,11 +27,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang='en' suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <AuthContextProvider>
+        <QueryProvider>
+          <AppRouterCacheProvider>
+            {children}
+            <ToastContainer position="bottom-left"/>
+          </AppRouterCacheProvider>
+        </QueryProvider>
+        </AuthContextProvider>
       </body>
     </html>
   );
